@@ -84,9 +84,11 @@ window.WEDDING = {
   /* ---------- OUR STORY ---------- */
   // Each item is one paragraph. TODO: replace with your own story.
   story: [
-    "Dit het stilletjies begin — 'n gesprek wat baie langer geduur het as wat een van ons beplan het, en 'n gevoel dat God besig was om iets pragtigs te skryf.",
-    "Deur seisoene van rose en dorings het ons in mekaar 'n tuiste gevind, 'n beste vriend en 'n lewensmaat in die geloof.",
-    "Nou, onder die oop hemel en omring deur die mense vir wie ons die liefste is, gaan ons \"ja, ek wil\" sê. Dit sal vir ons 'n eer wees om julle daar te hê.",
+   "Toe ons mekaar in 2019 ontmoet het was die laaste ding wat ek verwag het dat ek 4 jaar later vir Karla en my ma sou laat belowe dat, as iets met my gebeur voor ek my gevoelens aan Dan kon verklaar, hulle dit namens my sal doen. Gelukkig is ek ongeskend en het Dan die hint gevang en self die stap geneem. 😂",
+   "En wat 'n wonderlike pad het ons nie gestap van die dag wat Dan my gevra het om sy meisie te wees nie! Ons het so baie by mekaar geleer, ek veral oor myself en oor hoe liefde kan lyk en voel.",
+   "Ek is so dankbaar ons het 7 jaar gelede ons liefde-vir-katte-gebasseerde vriendskap aangeknoop het. Nou gaan ek trou met my beste vriend, word ek deel van 'n wonderlike familie, en kan ek nie wag om ons eie familie te begin en die Here elke dag saam vir sy troue liefde en genade te prys nie.",
+   "Lorem Ipsum. Dit sal vir ons 'n eer wees om julle daar te hê.",
+   "Lorem Ipsum.Lorem Ipsum. Lorem Ipsum."
   ],
 
   /* ---------- GOOD TO KNOW (questions & answers) ---------- */
