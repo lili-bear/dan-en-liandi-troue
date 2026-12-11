@@ -27,6 +27,8 @@
   <form id="maker" class="rsvp__form" style="max-width:none;margin-top:24px">
     <label class="field"><span>Naam/name op die uitnodiging</span>
       <input id="m-name" type="text" placeholder="bv. Pieter & Anri" required></label>
+    <label class="field"><span>Genooi na</span>
+      <select id="m-event"></select></label>
     <label class="field"><span>Plekke gereserveer</span>
       <select id="m-seats"></select></label>
     <label class="field"><span>Hul WhatsApp-nommer (opsioneel)</span>
@@ -61,11 +63,18 @@
   }
   $("m-seats").value = 2;
 
+    // ceremony / reception / both
+  const E = C.events || {};
+  const evOptions = [["both", Object.values(E).map((e) => e.label).join(" & ")]]
+    .concat(Object.entries(E).map(([k, e]) => [k, "Slegs " + e.label.toLowerCase()]));
+  evOptions.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; $("m-event").appendChild(o); });
+  const eventPhrase = (k) => k === "both" ? (C.bothPhrase || "ons troue") : ((E[k] && E[k].phrase) || "ons troue");
+
   const couple = `${C.couple.partner1} ${C.couple.joiner} ${C.couple.partner2}`;
   $("m-msg").value =
 `Liewe {name} 🌹
 
-Ons is so opgewonde om {jou} na ons troue te nooi om ons spesiale dag saam met ons te vier! Ons hoop om {jou} daar te sien, en kan nie wag nie!
+Ons is so opgewonde om {jou} na {event} te nooi om ons spesiale dag saam met ons te vier! Ons hoop om {jou} daar te sien, en kan nie wag nie!
 
 Ons viering is klein en intiem, so ons vra vriendelik dat slegs die gaste wat hier genoem word, bywoon.
 
@@ -83,11 +92,14 @@ Dan & Liandi ❤️🖤`
     e.preventDefault();
     const name = $("m-name").value.trim(); if (!name) return;
     const seats = parseInt($("m-seats").value, 10);
-    link = `${base}?to=${encodeURIComponent(name)}&seats=${seats}`;
+    const ev = $("m-event").value;
+    
+    link = `${base}?to=${encodeURIComponent(name)}&seats=${seats}&event=${ev}`;
     finalMsg = $("m-msg").value
       .replaceAll("{name}", name)
       .replaceAll("{seatsText}", seats === 1 ? "een plek" : `${seats} plekke`)
       .replaceAll("{jou}", seats === 1 ? "jou" : "julle")
+      .replaceAll("{event}", eventPhrase(ev))
       .replaceAll("{link}", link);
     $("m-link").textContent = link;
     let phone = $("m-phone").value.replace(/\D/g, "");
