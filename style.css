@@ -360,3 +360,24 @@ a { color: inherit; }
 .gallery__grid figure:hover img {
   filter: brightness(calc(1 - var(--image-overlay) / 2));
 }
+
+/* ---------- ceremony / reception ---------- */
+.hero__events { margin: 6px 0 4px; }
+.hero__events .hero__date { margin: 6px 0; }
+.event-tag {
+  display: inline-block;
+  font-family: var(--font-display); font-size: .72em; letter-spacing: .2em; text-transform: uppercase;
+  padding: 3px 10px; margin-right: 8px;
+  border: 1px solid var(--burgundy-lt); border-radius: 20px 20px 3px 3px;
+  background: rgba(107,20,36,.45); color: var(--ivory);
+  vertical-align: middle;
+}
+.invite-banner {
+  max-width: 520px; margin: 0 auto 14px; padding: 10px 16px;
+  font-style: italic; color: var(--ivory);
+  border-top: 1px solid rgba(185,186,192,.45); border-bottom: 1px solid rgba(185,186,192,.45);
+  background: rgba(14,11,12,.35);
+}
+.card--event { border-color: rgba(155,35,53,.7); }
+.card--event h3 { color: var(--ivory); }
+.rsvp-for { font-family: var(--font-display); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: var(--silver); margin: 6px auto 0; }
