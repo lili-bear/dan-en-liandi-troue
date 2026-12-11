@@ -24,7 +24,7 @@ window.WEDDING = {
       label:    "Seremonie",                    // short name on tags & buttons
       title:    "Die Seremonie",                // heading on the details card
       phrase:   "ons troueseremonie",           // used in sentences: "...na ons troueseremonie te nooi"
-      date: "2027-03-21T10:30:00+02:00",
+      date:     "2027-03-21T10:30:00+02:00",
       dateText: "Sondag, 21 Maart 2027",
       timeText: "Die seremonie begin om 10:30",
       note:     "",
