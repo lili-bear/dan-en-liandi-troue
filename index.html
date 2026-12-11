@@ -80,6 +80,7 @@
 
   <div class="hero__inner">
     <p class="greeting" id="greeting" hidden></p>
+    <p class="invite-banner" id="invite-banner" hidden></p>
     <div class="monogram" data-bind="couple.monogram"></div>
     <svg class="cross-ornament" aria-hidden="true"><use href="#cross"/></svg>
     <p class="intro" data-bind="words.intro"></p>
@@ -88,7 +89,7 @@
       <span class="joiner" data-bind="couple.joiner"></span>
       <span data-bind="couple.partner2"></span>
     </h1>
-    <p class="hero__date" data-bind="dateText"></p>
+    <div class="hero__events" id="hero-events"></div>    
     <p class="hero__place" data-bind="venue.town"></p>
 
     <div class="countdown" id="countdown" data-show="countdown">
@@ -140,12 +141,9 @@
 <section class="section section--dark details" id="details">
   <h2 class="heading heading--light">Die Besonderhede</h2>
   <svg class="divider divider--silver" aria-hidden="true"><use href="#divider"/></svg>
-  <div class="cards">
-    <article class="card">
-      <h3>Wanneer</h3>
-      <p data-bind="dateText"></p>
-      <p class="muted" data-bind="timeText"></p>
-    </article>
+  <div class="cards" id="detail-cards">
+     <!-- one "when" card per event the guest is invited to is added here by script.js -->
+
     <article class="card">
       <h3>Venue</h3>
       <p data-bind="venue.name"></p>
@@ -207,6 +205,7 @@
   <h2 class="heading heading--light">Laat ons weet</h2>
   <p class="muted" data-bind="rsvp.deadlineText"></p>
   <p class="seats-note" id="seats-note"></p>
+  <p class="rsvp-for" id="rsvp-for"></p>
 
   <form class="rsvp__form" id="rsvp-form" novalidate>
     <label class="field">
