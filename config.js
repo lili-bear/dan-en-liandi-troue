@@ -1,9 +1,5 @@
 /* =====================================================================
    WEDDING SITE SETTINGS  ✦  edit this file to change almost everything
-   ---------------------------------------------------------------------
-   - Text in "quotes" can be changed freely.
-   - Keep the commas at the end of lines.
-   - Anything marked TODO is a placeholder waiting for your real details.
    ===================================================================== */
 
 window.WEDDING = {
@@ -16,11 +12,47 @@ window.WEDDING = {
     monogram: "D & L",                // gothic letters at the top
   },
 
-  /* ---------- DATE & TIME ---------- */
-  // Format: "YYYY-MM-DDTHH:MM:00+02:00"  (+02:00 = South African time)
-  date: "2027-03-21T10:30:00+02:00",
-  dateText: "Sondag, 21 Maart 2027",
-  timeText: "Die seremonie begin om 10:30",
+ /* ---------- EVENTS: CEREMONY & RECEPTION ---------- */
+  // Each guest's personal link says which event(s) they are invited to:
+  //   &event=ceremony   → only the ceremony
+  //   &event=reception  → only the reception
+  //   &event=both       → both
+  // The invite link maker (invite.html) adds this for you.
+  // Date format: "YYYY-MM-DDTHH:MM:00+02:00"  (+02:00 = South African time)
+  events: {
+    ceremony: {
+      label:    "Seremonie",                    // short name on tags & buttons
+      title:    "Die Seremonie",                // heading on the details card
+      phrase:   "ons troueseremonie",           // used in sentences: "...na ons troueseremonie te nooi"
+      date: "2027-03-21T10:30:00+02:00",
+      dateText: "Sondag, 21 Maart 2027",
+      timeText: "Die seremonie begin om 10:30",
+      note:     "",
+    },
+    reception: {
+      label:    "Onthaal",
+      title:    "Die Onthaal",
+      phrase:   "ons troue-onthaal",
+      date:     "2027-03-21T18:00:00+02:00",    // TODO: reception date & time
+      dateText: "TODO: dag, datum",              // TODO
+      timeText: "TODO: Die onthaal begin om 18:00", // TODO
+      note:     "",                              // TODO (optional)
+    },
+  },
+
+  // Used in sentences when someone is invited to both
+  bothPhrase: "ons troueseremonie én onthaal",
+
+  // What the plain link (without &event=...) shows: "ceremony", "reception" or "both"
+  defaultInvite: "both",
+
+  // The line at the top of the site that tells guests what they're invited to.
+  // {Jy}/{jy} become "Jy"/"jy" for one seat and "Julle"/"julle" for more. {jou} → "jou"/"julle".
+  inviteText: {
+    both:      "{Jy} is genooi na ons troueseremonie én ons onthaal.",
+    ceremony:  "{Jy} is genooi na ons troueseremonie.",
+    reception: "{Jy} is genooi na ons onthaal. Die seremonie self is klein en privaat — ons sien {jou} graag by die onthaal!",
+  },
 
   /* ---------- VENUE ---------- */
   venue: {
@@ -60,6 +92,7 @@ window.WEDDING = {
       noOne:   "{name}: Ongelukkig kan ek nie julle troue bywoon nie. Ek sal in gees saam met julle feesvier. 🖤",
       noMany:  "{name}: Ongelukkig kan ons nie julle troue bywoon nie. Ons sal in gees saam met julle feesvier. 🖤",
       dietaryLine: "Dieetvereistes: {dietary}",
+      eventLine:   "Uitnodiging: {event}",   // added to every reply so you know which invite they had
     },
   },
 
