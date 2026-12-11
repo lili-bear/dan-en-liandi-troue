@@ -20,6 +20,33 @@
     document.documentElement.style.setProperty("--" + name, value);
   });
 
+   /* ---------- 1b. who is invited to what (read from the personal link) ----------
+     ?to=Pieter%20%26%20Anri&seats=2&event=reception                          */
+  const params = new URLSearchParams(location.search);
+  const invitedName = (params.get("to") || "").trim().slice(0, 80);
+  const maxCap = C.rsvp.maxSeatsPerInvite || 6;
+  let seats = parseInt(params.get("seats"), 10);
+  seats = Number.isFinite(seats) && seats > 0 ? Math.min(seats, maxCap) : (C.rsvp.seatsWithoutPersonalLink || 1);
+  const many = seats > 1;
+  const words = { Jy: many ? "Julle" : "Jy", jy: many ? "julle" : "jy", jou: many ? "julle" : "jou" };
+
+// older config without events → treat the single date as the ceremony
+  const EVENTS = C.events || { ceremony: { label: "Seremonie", title: "Die Seremonie", phrase: "ons troue",
+    date: C.date, dateText: C.dateText, timeText: C.timeText } };
+  const aliases = { seremonie: "ceremony", onthaal: "reception", albei: "both", c: "ceremony", r: "reception", b: "both" };
+  let invite = (params.get("event") || "").toLowerCase();
+  invite = aliases[invite] || invite;
+  if (invite !== "both" && !EVENTS[invite]) invite = C.defaultInvite || "both";
+  if (invite !== "both" && !EVENTS[invite]) invite = "both";
+  const invitedEvents = (invite === "both" ? Object.keys(EVENTS) : [invite])
+    .map((key) => ({ key, ...EVENTS[key] }))
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+  const firstEvent = invitedEvents[0];
+
+  // so anything bound to "dateText"/"timeText" (e.g. the footer) shows the guest's own first event
+  C.date = firstEvent.date; C.dateText = firstEvent.dateText; C.timeText = firstEvent.timeText;
+  document.body.dataset.invite = invite;   // lets style.css style things per invite if you want
+
   /* ---------- 2. text: any element with data-bind="path.in.config" ---------- */
   $$("[data-bind]").forEach((el) => {
     const v = get(el.dataset.bind);
@@ -56,6 +83,31 @@
 
   const sw = $("#swatches");
   (C.dressCode.swatches || []).forEach((c) => { const s = document.createElement("span"); s.style.background = c; sw.appendChild(s); });
+
+/* ---------- 5b. events: hero lines, invite banner, detail cards ---------- */
+  const heroEvents = $("#hero-events");
+  invitedEvents.forEach((ev) => {
+    const p = document.createElement("p"); p.className = "hero__date";
+    const tag = document.createElement("span"); tag.className = "event-tag"; tag.textContent = ev.label;
+    p.append(tag, " " + ev.dateText);
+    heroEvents.appendChild(p);
+  });
+
+  const banner = $("#invite-banner");
+  const bannerText = (C.inviteText || {})[invite];
+  if (bannerText) { banner.textContent = fill(bannerText, words); banner.hidden = false; }
+
+  const cards = $("#detail-cards");
+  invitedEvents.slice().reverse().forEach((ev) => {
+    const card = document.createElement("article");
+    card.className = "card card--event";
+    const h = document.createElement("h3"); h.textContent = ev.title || ev.label;
+    const d = document.createElement("p"); d.textContent = ev.dateText;
+    const t = document.createElement("p"); t.className = "muted"; t.textContent = ev.timeText || "";
+    card.append(h, d, t);
+    if (ev.note) { const n = document.createElement("p"); n.className = "muted"; n.textContent = ev.note; card.appendChild(n); }
+    cards.prepend(card);
+  });
 
   /* ---------- 6. venue map & buttons ---------- */
   const addr = encodeURIComponent(C.venue.address);
@@ -94,7 +146,31 @@
     }
   }
 
-  /* ---------- 9. personal invite links:  ?to=Pieter%20%26%20Anri&seats=2 ---------- */
+/* ---------- 9. personal greeting & seats (read in step 1b) ---------- */
+  const nameInput = $("#rsvp-name");
+  const seatsNote = $("#seats-note");
+  if (invitedName) {
+    const g = $("#greeting");
+    g.textContent = `Dierbare ${invitedName}`;
+    g.hidden = false;
+    nameInput.value = invitedName;
+    document.title = `${invitedName} · ` + document.title;
+  }
+  seatsNote.innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = seats === 1 ? "een plek" : `${seats} plekke`;
+  seatsNote.append("Ons het met liefde ", strong, seats === 1 ? " vir jou gereserveer." : " vir julle gereserveer.");
+  // "jy" for one guest, "julle" for a household
+  if (seats > 1) $("#attend-legend").textContent = "Sal julle by ons wees?";
+  $("#rsvp-for").textContent = `Hierdie antwoord is vir: ${invitedEvents.map((e) => e.label).join(" & ")}`;
+
+  // seat dropdown (only if more than one seat)
+  const seatsSel = $("#rsvp-seats");
+  for (let n = seats; n >= 1; n--) {
+    const o = document.createElement("option"); o.value = n; o.textContent = n === 1 ? "1 persoon" : `${n} persone`;
+    seatsSel.appendChild(o);
+  }
+  /* ---------- 9. personal invite links:  ?to=Pieter%20%26%20Anri&seats=2 ---------- 
   const params = new URLSearchParams(location.search);
   const invitedName = (params.get("to") || "").trim().slice(0, 80);
   const maxCap = C.rsvp.maxSeatsPerInvite || 6;
@@ -122,7 +198,7 @@
   for (let n = seats; n >= 1; n--) {
     const o = document.createElement("option"); o.value = n; o.textContent = n === 1 ? "1 persoon" : `${n} persone`;
     seatsSel.appendChild(o);
-  }
+  }*/
 
   /* ---------- 10. RSVP → WhatsApp ---------- */
   const form = $("#rsvp-form");
