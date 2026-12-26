@@ -33,10 +33,10 @@ window.WEDDING = {
       label:    "Onthaal",
       title:    "Die Onthaal",
       phrase:   "ons troue-onthaal",
-      date:     "2027-03-21T18:00:00+02:00",    // TODO: reception date & time
-      dateText: "TODO: dag, datum",              // TODO
-      timeText: "TODO: Die onthaal begin om 18:00", // TODO
-      note:     "",                              // TODO (optional)
+      date:     "2027-04-03T15:00:00+02:00",
+      dateText: "Saterdag, 3 April 2027",
+      timeText: "Die onthaal begin om 15:00",
+      note:     "", 
     },
   },
 
@@ -71,7 +71,7 @@ window.WEDDING = {
     title: "Semi-formeel",   // TODO: e.g. "Gotiese formeel"
     text:  "Vermy asseblief swart en enige pastel of helder kleure, tensy dit rooi is. Ons sal bly wees as jy iets aan die donker kant dra, bv.:",
     // Colour swatches shown under the dress code. Remove a line to hide it.
-    swatches: ["#7B0323", "#673147" , "#000080", "#800020", "#175E17"], // Wine Red, Plum, Navy, Burgundy, Forest Green
+    swatches: ["#611f31", "#592339" , "#080842", "#800020", "#154a15"], // Wine Red, Plum, Navy, Burgundy, Forest Green
   },
 
   /* ---------- RSVP ---------- */
@@ -81,16 +81,16 @@ window.WEDDING = {
     // Example: 082 123 4567  ->  27821234567
     whatsappNumber: "27797536192",     // ← RSVPs are sent here
     askDietary: true,                  // show the dietary needs box
-    maxSeatsPerInvite: 3,              // safety cap for personal links
+    maxSeatsPerInvite: 4,              // safety cap for personal links
     // Seats when someone opens the plain link (without a personal ?to=... link)
     seatsWithoutPersonalLink: 1,
 
     // Messages that get pre-filled in WhatsApp. {name} and {seats} are filled in automatically.
     messages: {
-      yesOne:  "{name}: Ek kom baie graag na julle troue! 🌹",
-      yesMany: "{name}: Ons kom baie graag na julle troue! 🌹 ({seats} kom)",
-      noOne:   "{name}: Ongelukkig kan ek nie julle troue bywoon nie. Ek sal in gees saam met julle feesvier. 🖤",
-      noMany:  "{name}: Ongelukkig kan ons nie julle troue bywoon nie. Ons sal in gees saam met julle feesvier. 🖤",
+      yesOne:  "{name}: Ek kom baie graag saam met julle feesvier! 🌹",
+      yesMany: "{name}: Ons kom baie graag saam met julle feesvier! 🌹 ({seats} kom)",
+      noOne:   "{name}: Ongelukkig kan ek nie kom nie. Ek sal in gees saam met julle feesvier. 🖤",
+      noMany:  "{name}: Ongelukkig kan ons nie kom nie. Ons sal in gees saam met julle feesvier. 🖤",
       dietaryLine: "Dieetvereistes: {dietary}",
       eventLine:   "Uitnodiging: {event}",   // added to every reply so you know which invite they had
     },
@@ -119,19 +119,23 @@ window.WEDDING = {
   story: [
    "Toe ons mekaar in 2019 ontmoet het was die laaste ding wat ek verwag het dat ek 4 jaar later vir Karla en my ma sou laat belowe dat, as iets met my gebeur voor ek my gevoelens aan Dan kon verklaar, hulle dit namens my sal doen. Gelukkig is ek ongeskend en het Dan die hint gevang en self die stap geneem. 😂",
    "En wat 'n wonderlike pad het ons nie gestap van die dag wat Dan my gevra het om sy meisie te wees nie! Ons het so baie by mekaar geleer, ek veral oor myself en oor hoe liefde kan lyk en voel.",
-   "Ek is so dankbaar ons het 7 jaar gelede ons liefde-vir-katte-gebasseerde vriendskap aangeknoop het. Nou gaan ek trou met my beste vriend, word ek deel van 'n wonderlike familie, en kan ek nie wag om ons eie familie te begin en die Here elke dag saam vir sy troue liefde en genade te prys nie.",
-   "Lorem Ipsum. Dit sal vir ons 'n eer wees om julle daar te hê.",
-   "Lorem Ipsum.Lorem Ipsum. Lorem Ipsum."
+   "Ek is so dankbaar ons het 7 jaar gelede ons liefde-vir-katte-gebasseerde vriendskap aangeknoop. Nou gaan ek trou met my beste vriend, word ek deel van 'n wonderlike familie, en kan ek nie wag om ons eie familie te begin en die Here elke dag saam vir sy troue liefde en genade te prys nie.",
+   "Our relationship has really been an eye opener to how the Lord blesses people with who he surrounds them with. We reconnected in a way that only the Lord could've orchestrated and that has been the greatest blessing to me. ",
+   "As we grew in our relationship, it became more evident that the people he put in our lives to assist and guide us had a monumental impact us. Through this we have grown more mature in ourselves and together, and we learned how a godly relationship should look.",
+   "For myself, Liandi taught me a lot about enjoying the little things in life, appreciating the time spent with others and the fulfillment you find in loving someone truly and fully.",
+   "We look Forward to learning so much more with each other and everybody else we have been blessed with. It will be an honour to have you be witness to our covenent.",
   ],
 
   /* ---------- GOOD TO KNOW (questions & answers) ---------- */
   faq: [
     { q: "Mag ek iemand saambring?",
       a: "Ons viering is klein en intiem, so ons kan slegs die gaste verwelkom wie se name op julle uitnodiging staan. Dankie dat julle verstaan. 🤍" },
-    { q: "Die seremonie is buite — wat moet ek weet?",
-      a: "Ons sal op gras wees, so jou voete sal bly wees as jy blokhakke of plat skoene aantrek. Bring 'n tjalie of baadjie saam vir ingeval dit koel raak." },
+    { q: "Is daar genoeg parkering?",
+      a: "Asseblief probeer saam met iemand anders ry (carpool), aangesien daar beperkte parkering op die terrein is." },
     { q: "Mag ek foto's neem?",
-      a: "Asseblief! Deel net al die fotos met almal wie teenwoordig is." },
+      a: "Asseblief sit jou selfoon weg tydens ons seremonie, aangesien ons wel 'n fotograaf het en die fotos by jou sal uitkom. Voel vry om daarna fotos te neem - onthou net om dit met ons ook te deel! 😉" },
+    { q: "Wat is die policy op alkohol en sigarette?",
+      a: "Dit gaan 'n baie kort byeenkoms wees, so asseblief rook jou roke voor die tyd en gaan drink 'n glasie op ons by die huis as jy moet 😂.",
   ],
 
   /* ---------- PICTURES ---------- */
