@@ -135,7 +135,7 @@ window.WEDDING = {
     { q: "Mag ek foto's neem?",
       a: "Asseblief sit jou selfoon weg tydens ons seremonie, aangesien ons wel 'n fotograaf het en die fotos by jou sal uitkom. Voel vry om daarna fotos te neem - onthou net om dit met ons ook te deel! 😉" },
     { q: "Wat is die policy op alkohol en sigarette?",
-      a: "Dit gaan 'n baie kort byeenkoms wees, so asseblief rook jou roke voor die tyd en gaan drink 'n glasie op ons by die huis as jy moet 😂.",
+      a: "Dit gaan 'n baie kort byeenkoms wees, so asseblief rook jou roke voor die tyd en gaan drink 'n glasie op ons by die huis as jy moet 😂." },
   ],
 
   /* ---------- PICTURES ---------- */
