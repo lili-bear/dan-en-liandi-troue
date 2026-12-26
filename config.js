@@ -131,7 +131,7 @@ window.WEDDING = {
     { q: "Mag ek iemand saambring?",
       a: "Ons viering is klein en intiem, so ons kan slegs die gaste verwelkom wie se name op julle uitnodiging staan. Dankie dat julle verstaan. 🤍" },
     { q: "Is daar genoeg parkering?",
-      a: "Asseblief probeer saam met iemand anders ry (carpool), aangesien daar beperkte parkering op die terrein is." },
+      a: "Asseblief probeer saam met iemand anders ry/ carpool, aangesien daar beperkte parkering op die terrein is." },
     { q: "Mag ek foto's neem?",
       a: "Asseblief sit jou selfoon weg tydens ons seremonie, aangesien ons wel 'n fotograaf het en die fotos by jou sal uitkom. Voel vry om daarna fotos te neem - onthou net om dit met ons ook te deel! 😉" },
     { q: "Wat is die policy op alkohol en sigarette?",
