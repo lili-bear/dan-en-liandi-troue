@@ -151,7 +151,7 @@
   const seatsNote = $("#seats-note");
   if (invitedName) {
     const g = $("#greeting");
-    g.textContent = `Dierbare ${invitedName}`;
+    g.textContent = `Liewe ${invitedName}`;
     g.hidden = false;
     nameInput.value = invitedName;
     document.title = `${invitedName} · ` + document.title;
