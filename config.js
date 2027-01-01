@@ -120,6 +120,7 @@ window.WEDDING = {
    "Toe ons mekaar in 2019 ontmoet het was die laaste ding wat ek verwag het dat ek 4 jaar later vir Karla en my ma sou laat belowe dat, as iets met my gebeur voor ek my gevoelens aan Dan kon verklaar, hulle dit namens my sal doen. Gelukkig is ek ongeskend en het Dan die hint gevang en self die stap geneem. 😂",
    "En wat 'n wonderlike pad het ons nie gestap van die dag wat Dan my gevra het om sy meisie te wees nie! Ons het so baie by mekaar geleer, ek veral oor myself en oor hoe liefde kan lyk en voel.",
    "Ek is so dankbaar ons het 7 jaar gelede ons liefde-vir-katte-gebasseerde vriendskap aangeknoop. Nou gaan ek trou met my beste vriend, word ek deel van 'n wonderlike familie, en kan ek nie wag om ons eie familie te begin en die Here elke dag saam vir sy troue liefde en genade te prys nie.",
+     "~"
    "Our relationship has really been an eye opener to how the Lord blesses people with who he surrounds them with. We reconnected in a way that only the Lord could've orchestrated and that has been the greatest blessing to me. ",
    "As we grew in our relationship, it became more evident that the people he put in our lives to assist and guide us had a monumental impact on us. Through this we have grown more mature in ourselves and together, and we learned how a godly relationship should look.",
    "For myself, Liandi taught me a lot about enjoying the little things in life, appreciating the time spent with others and the fulfillment you find in loving someone truly and fully.",
